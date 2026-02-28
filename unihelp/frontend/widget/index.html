@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniHelp | IIT - Institut International de Technologie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --iit-blue: #003366;
+            --iit-blue-dark: #002244;
+            --iit-blue-light: #004488;
+            --iit-gold: #D4A843;
+            --iit-gold-light: #E8C96A;
+            --iit-red: #C0392B;
+            --iit-white: #FFFFFF;
+            --iit-gray-50: #F8F9FA;
+            --iit-gray-100: #F1F3F5;
+            --iit-gray-200: #E9ECEF;
+            --iit-gray-600: #6C757D;
+            --iit-gray-800: #343A40;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--iit-gray-800);
+            background: var(--iit-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; height: 80px;
+            background: rgba(0, 51, 102, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            transition: var(--transition);
+        }
+        .navbar.scrolled { height: 64px; background: var(--iit-blue-dark); }
+        
+        .nav-brand {
+            display: flex; align-items: center; gap: 14px;
+            text-decoration: none; color: white;
+        }
+        .nav-brand img {
+            height: 48px; width: auto;
+            transition: var(--transition);
+        }
+        .navbar.scrolled .nav-brand img { height: 38px; }
+        .nav-brand-text { display: flex; flex-direction: column; }
+        .nav-brand-name {
+            font-size: 1.2rem; font-weight: 700; color: white;
+            letter-spacing: 0.5px;
+        }
+        .nav-brand-sub {
+            font-size: 0.65rem; color: var(--iit-gold); font-weight: 500;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        
+        .nav-links {
+            display: flex; align-items: center; gap: 8px; list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            font-size: 0.85rem; font-weight: 500; padding: 8px 16px;
+            border-radius: 8px; transition: var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: white; background: rgba(255,255,255,0.12);
+        }
+        .nav-cta {
+            background: var(--iit-gold) !important; color: var(--iit-blue-dark) !important;
+            font-weight: 600 !important; border-radius: 8px !important;
+            padding: 10px 22px !important;
+        }
+        .nav-cta:hover { background: var(--iit-gold-light) !important; transform: translateY(-1px); }
+        
+        .hamburger {
+            display: none; background: none; border: none; cursor: pointer;
+            padding: 8px; color: white;
+        }
+        .hamburger svg { width: 28px; height: 28px; }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex; align-items: center;
+            background: linear-gradient(135deg, var(--iit-blue) 0%, var(--iit-blue-dark) 50%, #001a33 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://iit.tn/wp-content/uploads/2024/04/IIT-jour-10114-1280x965.png') center/cover;
+            opacity: 0.1;
+        }
+        .hero-particles {
+            position: absolute; inset: 0; overflow: hidden;
+        }
+        .hero-particles span {
+            position: absolute; width: 4px; height: 4px;
+            background: var(--iit-gold); border-radius: 50%; opacity: 0;
+            animation: particleFade 4s infinite;
+        }
+        @keyframes particleFade {
+            0% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-120px) scale(1); }
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 1200px; margin: 0 auto;
+            padding: 120px 40px 80px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 3.2rem; font-weight: 800; color: white;
+            line-height: 1.15; margin-bottom: 20px;
+        }
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, var(--iit-gold), var(--iit-gold-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text p {
+            font-size: 1.15rem; color: rgba(255,255,255,0.75);
+            margin-bottom: 36px; line-height: 1.8;
+        }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px; border-radius: 10px; font-weight: 600;
+            font-size: 0.95rem; text-decoration: none;
+            transition: var(--transition); cursor: pointer; border: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--iit-gold); color: var(--iit-blue-dark);
+            box-shadow: 0 4px 20px rgba(212,168,67,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,168,67,0.4); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1); color: white;
+            border: 2px solid rgba(255,255,255,0.25);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); }
+        
+        .hero-visual {
+            position: relative; display: flex;
+            justify-content: center; align-items: center;
+        }
+        .hero-chat-preview {
+            background: white; border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            width: 100%; max-width: 420px;
+            overflow: hidden; animation: floatUp 3s ease-in-out infinite;
+        }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .preview-header {
+            background: var(--iit-blue); padding: 18px 24px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .preview-header-dot {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--iit-gold); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .preview-header-info h4 { color: white; font-size: 0.95rem; font-weight: 600; }
+        .preview-header-info span { color: rgba(255,255,255,0.6); font-size: 0.75rem; }
+        .preview-messages { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .preview-msg {
+            padding: 12px 16px; border-radius: 12px; font-size: 0.85rem;
+            max-width: 85%; animation: msgSlide 0.4s ease-out forwards;
+            opacity: 0;
+        }
+        .preview-msg.bot {
+            background: var(--iit-gray-100); color: var(--iit-gray-800);
+            border-bottom-left-radius: 4px; align-self: flex-start;
+        }
+        .preview-msg.user {
+            background: var(--iit-blue); color: white;
+            border-bottom-right-radius: 4px; align-self: flex-end;
+        }
+        @keyframes msgSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .preview-msg:nth-child(1) { animation-delay: 0.5s; }
+        .preview-msg:nth-child(2) { animation-delay: 1.2s; }
+        .preview-msg:nth-child(3) { animation-delay: 2s; }
+        .preview-msg:nth-child(4) { animation-delay: 2.8s; }
+
+        /* ========== FEATURES SECTION ========== */
+        .section {
+            padding: 100px 40px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .section-header {
+            text-align: center; margin-bottom: 64px;
+        }
+        .section-badge {
+            display: inline-block;
+            padding: 6px 18px; border-radius: 20px;
+            background: rgba(0,51,102,0.08); color: var(--iit-blue);
+            font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 16px;
+        }
+        .section-header h2 {
+            font-size: 2.4rem; font-weight: 800; color: var(--iit-blue-dark);
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            font-size: 1.05rem; color: var(--iit-gray-600);
+            max-width: 600px; margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .feature-card {
+            background: white; padding: 36px 28px;
+            border-radius: var(--radius);
+            border: 1px solid var(--iit-gray-200);
+            transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .feature-card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: var(--iit-gold); transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+        }
+        .feature-card:hover::after { transform: scaleX(1); }
+        
+        .feature-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 20px;
+            background: rgba(0,51,102,0.06);
+        }
+        .feature-card h3 {
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--iit-blue-dark); margin-bottom: 10px;
+        }
+        .feature-card p {
+            font-size: 0.9rem; color: var(--iit-gray-600); line-height: 1.7;
+        }
+
+        /* ========== HOW IT WORKS ========== */
+        .how-section {
+            background: var(--iit-gray-50);
+            padding: 100px 40px;
+        }
+        .how-content {
+            max-width: 1200px; margin: 0 auto;
+        }
+        .steps {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 32px; margin-top: 64px; position: relative;
+        }
+        .steps::before {
+            content: ''; position: absolute;
+            top: 40px; left: 60px; right: 60px;
+            height: 2px; background: var(--iit-gray-200);
+        }
+        .step {
+            text-align: center; position: relative;
+        }
+        .step-num {
+            width: 56px; height: 56px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; font-weight: 800;
+            background: var(--iit-blue); color: white;
+            margin: 0 auto 20px; position: relative; z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,51,102,0.3);
+        }
+        .step h3 {
+            font-size: 1rem; font-weight: 700;
+            color: var(--iit-blue-dark); margin-bottom: 8px;
+        }
+        .step p {
+            font-size: 0.85rem; color: var(--iit-gray-600);
+            line-height: 1.6;
+        }
+
+        /* ========== DEMO SECTION ========== */
+        .demo-section {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, var(--iit-blue) 0%, var(--iit-blue-dark) 100%);
+            padding: 100px 40px;
+        }
+        .demo-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(212,168,67,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        .demo-content {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+            position: relative; z-index: 2;
+        }
+        .demo-text h2 {
+            font-size: 2.4rem; font-weight: 800; color: white;
+            margin-bottom: 20px;
+        }
+        .demo-text p {
+            font-size: 1.05rem; color: rgba(255,255,255,0.7);
+            margin-bottom: 32px; line-height: 1.8;
+        }
+        .demo-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 40px;
+        }
+        .demo-stat {
+            text-align: center;
+        }
+        .demo-stat .num {
+            font-size: 2rem; font-weight: 800; color: var(--iit-gold);
+        }
+        .demo-stat .label {
+            font-size: 0.8rem; color: rgba(255,255,255,0.6);
+            margin-top: 4px;
+        }
+        
+        .demo-chat-container {
+            display: flex; justify-content: center;
+        }
+        .demo-chat {
+            background: white; border-radius: 20px;
+            width: 100%; max-width: 400px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        .demo-chat-header {
+            background: var(--iit-blue-dark); padding: 20px 24px;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .demo-chat-avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: var(--iit-gold);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; font-weight: 700; color: var(--iit-blue-dark);
+        }
+        .demo-chat-title h4 { color: white; font-size: 1rem; }
+        .demo-chat-title span { color: #4ade80; font-size: 0.75rem; }
+        .demo-chat-body {
+            padding: 24px; min-height: 320px;
+            display: flex; flex-direction: column; gap: 14px;
+            background: var(--iit-gray-50);
+        }
+        .demo-bubble {
+            padding: 14px 18px; border-radius: 16px;
+            font-size: 0.87rem; line-height: 1.5; max-width: 85%;
+        }
+        .demo-bubble.bot {
+            background: white; color: var(--iit-gray-800);
+            border-bottom-left-radius: 4px; align-self: flex-start;
+            box-shadow: var(--shadow-sm);
+        }
+        .demo-bubble.user {
+            background: var(--iit-blue); color: white;
+            border-bottom-right-radius: 4px; align-self: flex-end;
+        }
+        .demo-bubble .source {
+            display: inline-block; margin-top: 8px;
+            padding: 3px 10px; border-radius: 12px;
+            background: rgba(0,51,102,0.08); color: var(--iit-blue);
+            font-size: 0.72rem; font-weight: 600;
+        }
+        .demo-chat-input {
+            display: flex; align-items: center;
+            padding: 16px 20px; border-top: 1px solid var(--iit-gray-200);
+            background: white;
+        }
+        .demo-chat-input input {
+            flex: 1; border: none; outline: none;
+            font-family: inherit; font-size: 0.9rem;
+            color: var(--iit-gray-800); background: transparent;
+        }
+        .demo-chat-input input::placeholder { color: var(--iit-gray-600); }
+        .demo-chat-input button {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: none; background: var(--iit-blue); color: white;
+            cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: var(--transition);
+        }
+        .demo-chat-input button:hover { background: var(--iit-gold); color: var(--iit-blue-dark); }
+
+        /* ========== USE CASES ========== */
+        .usecases-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .usecase {
+            display: flex; gap: 20px; padding: 28px;
+            background: white; border-radius: var(--radius);
+            border: 1px solid var(--iit-gray-200);
+            transition: var(--transition);
+        }
+        .usecase:hover {
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        .usecase-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; flex-shrink: 0;
+            background: rgba(0,51,102,0.06);
+        }
+        .usecase h3 {
+            font-size: 1rem; font-weight: 700;
+            color: var(--iit-blue-dark); margin-bottom: 6px;
+        }
+        .usecase p {
+            font-size: 0.85rem; color: var(--iit-gray-600); line-height: 1.6;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--iit-blue-dark); color: rgba(255,255,255,0.7);
+            padding: 60px 40px 30px;
+        }
+        .footer-content {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px; padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-brand h3 { color: white; font-size: 1.3rem; margin-bottom: 12px; }
+        .footer-brand p { font-size: 0.87rem; line-height: 1.8; }
+        .footer h4 {
+            color: var(--iit-gold); font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a {
+            color: rgba(255,255,255,0.6); text-decoration: none;
+            font-size: 0.87rem; transition: var(--transition);
+        }
+        .footer ul a:hover { color: var(--iit-gold); }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between;
+            align-items: center; padding-top: 24px;
+            font-size: 0.8rem;
+        }
+        .footer-socials {
+            display: flex; gap: 12px;
+        }
+        .footer-socials a {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1); color: white;
+            text-decoration: none; font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .footer-socials a:hover { background: var(--iit-gold); color: var(--iit-blue-dark); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; padding: 120px 24px 60px; }
+            .hero-text h1 { font-size: 2.4rem; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { display: none; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .demo-content { grid-template-columns: 1fr; text-align: center; }
+            .demo-chat-container { margin-top: 40px; }
+            .demo-stats { justify-items: center; }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .steps::before { display: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { 
+                display: none; position: fixed;
+                top: 80px; left: 0; right: 0;
+                background: var(--iit-blue-dark);
+                flex-direction: column; padding: 20px;
+                box-shadow: var(--shadow-lg);
+            }
+            .nav-links.open { display: flex; }
+            .hamburger { display: block; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-text p { font-size: 1rem; }
+            .hero-content { padding: 100px 20px 50px; }
+            .section { padding: 60px 20px; }
+            .section-header h2 { font-size: 1.8rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .usecases-grid { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr; gap: 24px; }
+            .demo-section { padding: 60px 20px; }
+            .demo-text h2 { font-size: 1.8rem; }
+            .demo-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+            .how-section { padding: 60px 20px; }
+            .footer-content { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 1.6rem; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+            .demo-stat .num { font-size: 1.5rem; }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand">
+            <img src="https://iit.tn/wp-content/uploads/2024/04/naulogo.png" alt="IIT Logo">
+            <div class="nav-brand-text">
+                <span class="nav-brand-name">UniHelp</span>
+                <span class="nav-brand-sub">Institut International de Technologie</span>
+            </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#features" class="active">Fonctionnalités</a></li>
+            <li><a href="#how">Comment ça marche</a></li>
+            <li><a href="#demo">Démo</a></li>
+            <li><a href="#usecases">Cas d'usage</a></li>
+            <li><a href="/chat" class="nav-cta">Discuter Maintenant</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Votre Assistant <span class="highlight">Intelligent</span><br>
+                    pour les Services Universitaires
+                </h1>
+                <p>
+                    UniHelp utilise l'intelligence artificielle pour vous accompagner dans toutes vos 
+                    démarches administratives à l'IIT. Réponses instantanées, emails professionnels 
+                    et informations fiables basées sur les documents officiels.
+                </p>
+                <div class="hero-actions">
+                    <a href="#demo" class="btn btn-primary">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        Essayer UniHelp
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        En savoir plus
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-chat-preview">
+                    <div class="preview-header">
+                        <div class="preview-header-dot">🎓</div>
+                        <div class="preview-header-info">
+                            <h4>UniHelp</h4>
+                            <span>En ligne</span>
+                        </div>
+                    </div>
+                    <div class="preview-messages">
+                        <div class="preview-msg bot">Bonjour ! 👋 Comment puis-je vous aider ?</div>
+                        <div class="preview-msg user">Comment demander une attestation de présence ?</div>
+                        <div class="preview-msg bot">Pour obtenir une attestation de présence, rendez-vous au bureau des affaires estudiantines avec votre carte d'étudiant. Le délai est de 2 jours ouvrables.</div>
+                        <div class="preview-msg user">Peux-tu me rédiger l'email de demande ?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+        <div class="section-header fade-up">
+            <span class="section-badge">Fonctionnalités</span>
+            <h2>Un assistant puissant à votre service</h2>
+            <p>Propulsé par l'IA et alimenté par les documents officiels de l'IIT</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-up">
+                <div class="feature-icon">🔍</div>
+                <h3>RAG Intelligent</h3>
+                <p>Recherche sémantique dans les règlements, procédures et FAQ de l'IIT pour des réponses précises et sourcées.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">📧</div>
+                <h3>Génération d'Emails</h3>
+                <p>Créez des emails professionnels pour vos demandes : attestations, stages, réclamations, justifications d'absence.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">🌍</div>
+                <h3>Bilingue FR/EN</h3>
+                <p>Communiquez en français ou en anglais. UniHelp détecte automatiquement votre langue et répond en conséquence.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">📑</div>
+                <h3>Sources Citées</h3>
+                <p>Chaque réponse inclut les documents sources et un indicateur de fiabilité pour garantir la transparence.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">🧠</div>
+                <h3>NVIDIA NIM LLM</h3>
+                <p>Propulsé par LLaMA 3.1 70B via NVIDIA NIM pour une compréhension contextuelle profonde et des réponses naturelles.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">⚡</div>
+                <h3>Réponse Instantanée</h3>
+                <p>Obtenez des réponses en temps réel, 24h/24 et 7j/7, sans attendre les horaires d'ouverture de l'administration.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="how">
+        <div class="how-content">
+            <div class="section-header fade-up">
+                <span class="section-badge">Comment ça marche</span>
+                <h2>Simple, rapide et fiable</h2>
+                <p>UniHelp combine la puissance du RAG et des LLMs pour vous offrir des réponses précises</p>
+            </div>
+            <div class="steps">
+                <div class="step fade-up">
+                    <div class="step-num">1</div>
+                    <h3>Posez votre question</h3>
+                    <p>Écrivez en français ou en anglais, comme si vous parliez à un conseiller.</p>
+                </div>
+                <div class="step fade-up">
+                    <div class="step-num">2</div>
+                    <h3>Recherche RAG</h3>
+                    <p>UniHelp recherche dans les documents officiels de l'IIT les passages les plus pertinents.</p>
+                </div>
+                <div class="step fade-up">
+                    <div class="step-num">3</div>
+                    <h3>Analyse par l'IA</h3>
+                    <p>Le LLM analyse le contexte et génère une réponse claire et structurée.</p>
+                </div>
+                <div class="step fade-up">
+                    <div class="step-num">4</div>
+                    <h3>Réponse sourcée</h3>
+                    <p>Vous recevez la réponse avec les sources et le niveau de fiabilité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO / CTA -->
+    <section class="demo-section" id="demo">
+        <div class="demo-content">
+            <div class="demo-text fade-up">
+                <h2>Essayez UniHelp<br>maintenant</h2>
+                <p>
+                    Cliquez sur le bouton de chat en bas à droite pour poser vos questions sur les 
+                    règlements, procédures administratives, inscriptions, ou demander la génération 
+                    d'un email professionnel.
+                </p>
+                <a href="/chat" class="btn btn-primary">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    Ouvrir le Chat
+                </a>
+                <div class="demo-stats">
+                    <div class="demo-stat">
+                        <div class="num" id="statDocs">10</div>
+                        <div class="label">Documents indexés</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="num" id="statChunks">31</div>
+                        <div class="label">Segments analysés</div>
+                    </div>
+                    <div class="demo-stat">
+                        <div class="num">24/7</div>
+                        <div class="label">Disponibilité</div>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-chat-container fade-up">
+                <div class="demo-chat">
+                    <div class="demo-chat-header">
+                        <div class="demo-chat-avatar">U</div>
+                        <div class="demo-chat-title">
+                            <h4>UniHelp Assistant</h4>
+                            <span>● En ligne</span>
+                        </div>
+                    </div>
+                    <div class="demo-chat-body">
+                        <div class="demo-bubble bot">
+                            Bonjour ! 👋 Je suis UniHelp, votre assistant intelligent de l'IIT. Comment puis-je vous aider aujourd'hui ?
+                        </div>
+                        <div class="demo-bubble user">
+                            Quels sont les frais d'inscription pour le cycle ingénieur ?
+                        </div>
+                        <div class="demo-bubble bot">
+                            D'après le règlement financier de l'IIT, les frais d'inscription sont payables en 3 tranches. Consultez le service comptabilité pour le barème exact selon votre filière.
+                            <span class="source">📄 paiement_frais.md</span>
+                        </div>
+                    </div>
+                    <div class="demo-chat-input">
+                        <input type="text" placeholder="Posez votre question..." readonly>
+                        <button onclick="window.location.href='/chat'">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="section" id="usecases">
+        <div class="section-header fade-up">
+            <span class="section-badge">Cas d'usage</span>
+            <h2>Tout ce que vous pouvez demander</h2>
+            <p>UniHelp couvre l'ensemble des services universitaires de l'IIT</p>
+        </div>
+        <div class="usecases-grid">
+            <div class="usecase fade-up">
+                <div class="usecase-icon">📜</div>
+                <div>
+                    <h3>Règlements & Examens</h3>
+                    <p>Consultez le règlement intérieur, les modalités d'examen, le régime de contrôle continu et les conditions de validation.</p>
+                </div>
+            </div>
+            <div class="usecase fade-up">
+                <div class="usecase-icon">📋</div>
+                <div>
+                    <h3>Procédures Administratives</h3>
+                    <p>Demandes d'attestation, justification d'absence, réclamation de note, demande de stage — étape par étape.</p>
+                </div>
+            </div>
+            <div class="usecase fade-up">
+                <div class="usecase-icon">💰</div>
+                <div>
+                    <h3>Bourses & Paiements</h3>
+                    <p>Informations sur les bourses disponibles, les critères d'éligibilité et les modalités de paiement des frais de scolarité.</p>
+                </div>
+            </div>
+            <div class="usecase fade-up">
+                <div class="usecase-icon">✉️</div>
+                <div>
+                    <h3>Emails Professionnels</h3>
+                    <p>Génération automatique d'emails formels pour vos demandes administratives, prêts à envoyer.</p>
+                </div>
+            </div>
+            <div class="usecase fade-up">
+                <div class="usecase-icon">📅</div>
+                <div>
+                    <h3>Calendrier Universitaire</h3>
+                    <p>Dates des rentrées, périodes d'examens, vacances, et échéances administratives importantes.</p>
+                </div>
+            </div>
+            <div class="usecase fade-up">
+                <div class="usecase-icon">🌐</div>
+                <div>
+                    <h3>Support Multilingue</h3>
+                    <p>Assistance en français et en anglais pour les étudiants nationaux et internationaux de l'IIT.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>UniHelp — IIT</h3>
+                <p>
+                    Assistant IA pour les services universitaires de l'Institut International de Technologie.
+                    Route de Tunis km 10, Technopole El Ons, Sfax, Tunisie.
+                </p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="https://iit.tn" target="_blank">Site officiel IIT</a></li>
+                    <li><a href="https://iit.tn/formation/" target="_blank">Formations</a></li>
+                    <li><a href="https://iit.tn/admission/" target="_blank">Admission</a></li>
+                    <li><a href="https://iit.tn/contact-3/" target="_blank">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+21674465020">(+216) 74 46 50 20</a></li>
+                    <li><a href="mailto:info@iit.tn">info@iit.tn</a></li>
+                    <li><a href="https://iit.tn" target="_blank">www.iit.tn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 UniHelp — IIT. Tous droits réservés.</span>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/iitsfax" target="_blank" title="Facebook">f</a>
+                <a href="https://www.instagram.com/iit_sfax/" target="_blank" title="Instagram">ig</a>
+                <a href="https://www.linkedin.com/company/iitsfax/" target="_blank" title="LinkedIn">in</a>
+                <a href="https://www.youtube.com/@institutinternationaldetec5217" target="_blank" title="YouTube">yt</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- UniHelp Widget -->
+    <script src="/widget/src/unihelp.js"></script>
+    <script>
+        // Initialize UniHelp widget
+        UniHelp.init({
+            apiEndpoint: 'http://localhost:8000',
+            primaryColor: '#003366',
+            secondaryColor: '#002244',
+            title: 'UniHelp',
+            subtitle: 'Assistant IIT',
+            language: 'fr',
+            widgetSize: 'normal'
+        });
+
+        function openChat() {
+            // Use the widget's public API to open chat
+            if (window.UniHelp && UniHelp.open) {
+                UniHelp.open();
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Scroll reveal animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Hero particles
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const span = document.createElement('span');
+                span.style.left = Math.random() * 100 + '%';
+                span.style.top = (50 + Math.random() * 50) + '%';
+                span.style.animationDelay = Math.random() * 4 + 's';
+                span.style.animationDuration = (3 + Math.random() * 3) + 's';
+                container.appendChild(span);
+            }
+        })();
+
+        // Fetch live stats from backend
+        (async function loadStats() {
+            try {
+                const res = await fetch('http://localhost:8000/health');
+                const data = await res.json();
+                if (data.rag_stats) {
+                    document.getElementById('statDocs').textContent = data.rag_stats.total_documents;
+                    document.getElementById('statChunks').textContent = data.rag_stats.total_chunks;
+                }
+            } catch (e) { /* backend not running, keep defaults */ }
+        })();
+    </script>
+</body>
+</html>
